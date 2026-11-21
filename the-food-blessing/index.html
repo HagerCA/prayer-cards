@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Food Blessing · A prayer card</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url('./fonts/InstrumentSerif-fa1a1a83.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/SpaceGrotesk-a57c9413.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;}
+:root{
+  --night:#0B1220; --stone:#13203A; --stone-2:#1A2B4A;
+  --gold:#B8893A; --gold-hi:#E2B867; --paper:#F2E8D6; --paper-dim:rgba(242,232,214,.62);
+  --serif:'Instrument Serif',Georgia,serif;
+  --head:'Space Grotesk',"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--night);color:var(--paper);}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 14px;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%, rgba(184,137,58,.14), transparent 70%), var(--night);}
+
+.card{width:min(520px,100%);position:relative;}
+.face{border:1px solid rgba(184,137,58,.6);border-radius:8px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 6px var(--stone), inset 0 0 0 7px rgba(184,137,58,.3);
+  background:linear-gradient(180deg,var(--stone-2),var(--stone));}
+.front{cursor:pointer;}
+.front img{display:block;width:100%;height:auto;}
+.back{display:none;padding:34px 30px 28px;}
+.card.turned .front{display:none;}
+.card.turned .back{display:block;}
+
+.eyebrow{margin:0;text-align:center;font-family:var(--head);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-hi);}
+.title{margin:8px 0 4px;text-align:center;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.08;color:var(--gold-hi);}
+.by{margin:6px 0 0;text-align:center;font-family:var(--head);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--paper-dim);}
+.context{margin:14px auto 0;max-width:30em;text-align:center;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--paper-dim);}
+.rule{width:64px;height:1px;margin:18px auto 4px;background:var(--gold);opacity:.7;}
+
+.face-dot{float:left;width:64px;height:64px;margin:4px 14px 6px 0;border-radius:50%;
+  background:url('./card.jpg') no-repeat -168px -40px/400px auto;
+  border:2px solid var(--gold-hi);box-shadow:0 0 18px rgba(226,184,103,.45);}
+.prayer p{margin:22px 0 0;font-family:var(--serif);font-size:22px;line-height:1.6;color:var(--paper);}
+.prayer p.aside{font-style:italic;color:var(--paper-dim);}
+.amen{margin:28px 0 0;text-align:center;font-family:var(--serif);font-size:24px;line-height:1.7;color:var(--gold-hi);}
+.note{margin:22px 0 0;text-align:center;font-family:var(--head);font-size:10px;line-height:1.8;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim);}
+
+.ctrl{margin-top:18px;display:flex;justify-content:center;}
+button{font-family:var(--head);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  color:var(--gold-hi);background:transparent;border:1px solid var(--gold);border-radius:2px;
+  padding:12px 22px;cursor:pointer;transition:background .25s,color .25s;}
+button:hover,button:focus-visible{background:var(--gold);color:var(--night);outline:none;}
+
+@media (max-width:440px){ .back{padding:26px 20px 22px;} .title{font-size:30px;} .prayer p{font-size:20px;} }
+/* The prayer face as it reads on cahager.com since 2026-11-12, made deliberate on 2026-11-19 (Christopher: "exactly as we have it on the website"). */
+.ctrl{gap:12px;flex-wrap:wrap;}
+.card .face.back{padding:12px 22px;border:1px solid rgba(242,232,214,.25);border-radius:2px;color:var(--paper-dim);font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;}
+.pr-back{font-family:var(--head);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--paper-dim);border:1px solid rgba(242,232,214,.25);border-radius:2px;padding:12px 22px;text-decoration:none;transition:color .25s,border-color .25s;}
+.pr-back:hover,.pr-back:focus-visible{color:var(--paper);border-color:var(--paper);outline:none;}
+</style>
+</head>
+<body>
+
+<main class="card turned" id="card" aria-label="The Food Blessing, a prayer card">
+  <section class="face front" aria-label="The card">
+    <img src="./card.jpg" width="1136" height="1408" alt="A feast on a long wooden table with people holding hands around it, golden hands of light reaching in, Pacha Mama rising behind woven of roots, trees, flowers and fruit, glowing roots and mycelium beneath, in a torn gold frame beneath the words The Food Blessing.">
+  </section>
+
+  <section class="face back" aria-label="The prayer">
+    <p class="eyebrow">A blessing he wrote</p>
+    <h1 class="title">The Food Blessing</h1>
+    <p class="by">Christopher Hager</p>
+    <p class="context">Said at the table, over the meal.</p>
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="prayer">
+      <p><span class="face-dot" aria-hidden="true"></span>Thank you, thank you, thank you for all the hands that had a part in bringing this to our table: those who have wrapped it, packed it, shipped it, cooked it, and tended to the sacred plants and animals that will nourish our bodies.</p>
+
+      <p>To Pacha Mama and her many roots, fruits, bees, trees, flowers, veggies, vines, mycelium, the two-legged, the four-legged, the creepy crawlers, the finned, the furred, the winged ones: all are creation. Anything that doesn&rsquo;t serve our highest good is transformed into love and light and so it shall be.</p>
+
+      <p>Thank you to all those who are sharing in this meal and at this table. Sending them so much love and light.</p>
+
+      <p>To those who could not be here with us today in person I hold you in God&rsquo;s light and bless your paths.</p>
+
+      <p class="aside">(From this space I send gratitude to anybody who pops up in my heart)</p>
+    </div>
+
+    <p class="amen">Amen, Aho, Aṣẹ</p>
+
+    <p class="note">CAHager.com</p>
+  </section>
+
+  <div class="ctrl"><button type="button" id="turn" aria-controls="card">See the card</button><a class="pr-back" href="../">All the cards</a></div>
+</main>
+
+<script>
+(function(){
+  var card=document.getElementById('card'), btn=document.getElementById('turn');
+  function turn(){
+    var t=card.classList.toggle('turned');
+    btn.textContent=t?'See the card':'Back to the prayer';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btn.addEventListener('click',turn);
+  card.querySelector('.front').addEventListener('click',turn);
+})();
+</script>
+<!-- pr-nav: arrows to walk prayer to prayer. Shared by build-deck.mjs (Alchemy Lab deck) and cards_to_site.py (cahager.com). -->
+<style>
+.pr-arrow{position:fixed;top:50%;z-index:30;width:52px;height:52px;margin-top:-26px;display:flex;align-items:center;justify-content:center;
+  border:1px solid #B8893A;border-radius:50%;background:rgba(11,18,32,.82);color:#E2B867;text-decoration:none;
+  font:400 34px/1 'Instrument Serif',Georgia,serif;padding-bottom:4px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  transition:background .25s,color .25s;backdrop-filter:blur(3px);}
+.pr-arrow:hover,.pr-arrow:focus-visible{background:#B8893A;color:#0B1220;outline:none;}
+.pr-arrow--prev{left:max(14px,calc(50% - 340px));}
+.pr-arrow--next{right:max(14px,calc(50% - 340px));}
+.pr-pos{margin:14px 0 0;text-align:center;font:600 10px/1.4 'Space Grotesk','Segoe UI',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,232,214,.5);}
+.pr-strip{display:none;position:fixed;left:0;right:0;bottom:0;height:80px;z-index:29;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,18,32,0),rgba(11,18,32,.94) 38%);}
+@media (max-width:720px){
+  .pr-arrow{top:auto;bottom:16px;margin-top:0;width:46px;height:46px;font-size:30px;}
+  .pr-arrow--prev{left:14px;} .pr-arrow--next{right:14px;}
+  body{padding-bottom:84px !important;}
+  .pr-strip{display:block;}
+}
+</style>
+<div class="pr-strip" aria-hidden="true"></div>
+<a class="pr-arrow pr-arrow--prev" href="../the-healing-prayer/" rel="prev" aria-label="Previous prayer: The Healing Prayer" title="The Healing Prayer">&lsaquo;</a>
+<a class="pr-arrow pr-arrow--next" href="../prayer-of-release/" rel="next" aria-label="Next prayer: Prayer of Release" title="Prayer of Release">&rsaquo;</a>
+<script>
+(()=>{
+  const P='../the-healing-prayer/',N='../prayer-of-release/',POS='16 of 17';
+  const go=u=>{location.href=u;};
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.key==='ArrowRight')go(N);else if(e.key==='ArrowLeft')go(P);
+  });
+  let x=null,y=null;
+  document.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?N:P);});
+  const ready=()=>{
+    /* The little round picture beside the first line opens the card's image. */
+    const t=document.getElementById('turn');
+    document.querySelectorAll('.face-dot,.inv__face').forEach(d=>{d.style.cursor='pointer';d.title='See the card';d.addEventListener('click',()=>t&&t.click());});
+    const c=document.querySelector('.ctrl');
+    if(c&&POS){const p=document.createElement('p');p.className='pr-pos';p.textContent=POS;c.after(p);}
+    [P,N].forEach(u=>{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();
+</script>
+<!-- /pr-nav -->
+</body>
+</html>
